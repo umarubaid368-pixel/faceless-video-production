@@ -76,7 +76,7 @@ def bed(name,a,b,x,db,fi=1.,fo=1.):
     while p<n: o[p:p+L]+=x*w[:,None]; p+=L-xf
     o=o[:n]; t=np.arange(n)/SR; o*=(np.minimum(np.minimum(t/fi,1),((b-a)-t)/fo).clip(0,1)*10**(db/20))[:,None]; q=int(a*SR); amb[q:q+n]+=o[:N-q]; log.append((a,'bed '+name))
 S=TL['scenes']; wind=load('wind.mp3'); wind/=np.abs(wind).max(); crowd=load('crowd.mp3'); crowd/=np.abs(crowd).max(); whoosh=load('whoosh.mp3'); whoosh/=np.abs(whoosh).max()
-narr=load('narration.mp3',1)[:,0]
+narr=load('narration_usman.mp3',1)[:,0]
 for a,b,d in TL['cuts']:
     s=narr[int(a*SR):int(b*SR)].copy(); f=int(.018*SR); s[:f]*=np.linspace(0,1,f); s[-f:]*=np.linspace(1,0,f); q=s[np.abs(s)>.02]; s*=np.clip(.125/np.sqrt((q**2).mean()),.75,1.75); p=int(d*SR); vo[p:p+len(s)]+=s
 # ---------- ambience, one bed per place ----------
@@ -89,14 +89,14 @@ bed('cosmic air 2',93.6,99.2,st(160,800),-34); bed('open night',99,111.3,wind,-2
 put('dark drone',.1,drone(3.2),-15,0,.3); put('riser to title',.45,riser(1.7),-13); put('QAYAMAT boom',2.15,boom(44,3),-3.5,0,.4); put('title crack',2.17,shatter(),-21,0,.3)
 put('sun flare swell',4.0,swell(2.4),-21); put('QAYAMAT tick',5.5,hit(82),-15)
 for i in range(9): put('crowd footfall',5.6+i*.36+rng.random()*.08,step(1),-25,rng.uniform(-.8,.8),.35)
-put('heat swell',6.8,riser(2.4,120,1400),-20); put('saya nahi drop',9.35,boom(38,2),-13,0,.4); put('heartbeat',9.9,beat(),-13); 
+put('heat swell',6.8,riser(2.4,120,1400),-20); put('saya nahi drop',9.5,boom(38,2),-13,0,.4); put('heartbeat',9.9,beat(),-13); 
 for i in range(7): put('seven light up',11.05+i*.17,bell([1046,1174,1318,1396,1568,1760,1975][i],1.4,4),-24,-.75+i*.25,.5)
 put('light beam opens',13.5,swell(2.4,700,5200),-22,0,.4); put('glint',13.9,glint(),-27,0,.4); put('swoosh to intro',15.95,whoosh,-13)
 # ---------- intro ----------
 t0=S[1]; put('emblem boom',t0+.05,boom(58,1.8),-13)
 sym=[('scale clink',clink,-18),('mat rustle',lambda:cloth(.6),-20),('minaret bell',lambda:bell(784,1.6,3),-22),('clasp',clasp,-16),('shield ting',lambda:bell(1240,.9,6,((1,1),(1.5,.8),(2.6,.5))),-20),('coin',coin,-18),('water drop',drop,-17)]
 for i,(n,f,g) in enumerate(sym): q=t0+.9+i*.62; put('icon '+n,q,f(),g,np.sin(i/7*TAU)*.6,.35); put('count click',q,click(1500+i*110),-23,0,.08); put('icon swish',q-.12,swish(.3,900+i*200,3000+i*300),-26,np.sin(i/7*TAU)*.7,.1)
-put('title sparkle',t0+1.2,glint(.8),-29,0,.4); put('SAAT hit',20.24,hit(66),-14); put('riser to 1',S[2]-1.5,riser(1.5,260,6000),-19)
+put('title sparkle',t0+1.2,glint(.8),-29,0,.4); put('SAAT hit',20.31,hit(66),-14); put('riser to 1',S[2]-1.5,riser(1.5,260,6000),-19)
 for i in range(7): put('icon re-pulse',t0+5.9+i*.38,bell([523,587,659,698,784,880,1046][i],1.3,4.5),-24,np.sin(i/7*TAU)*.6,.5)
 # ---------- number stingers: each one pitched and textured differently ----------
 for k in range(1,8):
@@ -157,17 +157,23 @@ q=S[10]; put('night opens',q-.4,swish(.9,300,1800),-19)
 for i in range(7): put('orb wakes',q+1.5+i*.22,bell([659,740,831,880,988,1109,1245][i],1.6,3.6),-27,-.7+i*.23,.6)
 put('question tone',q+4.0,hit(74,.9),-17); put('self breath',q+5.6,breath(1.3),-24); put('dawn rises',q+6.6,riser(2.0,200,3400),-21); put('dawn bloom',q+8.5,swell(3,400,4200),-20,0,.5)
 for i in range(9): put('step into light',q+7.4+i*.43,step(),-21-i*.8,.05*(-1)**i,.3+i*.05)
-put('FAISLA hit',108.37,hit(58,1.3),-14); put('dawn bird',q+9.6,bird(3100,3),-29,.6,.7); put('dawn bird',q+10.6,bird(2700,2),-30,-.6,.7)
+put('FAISLA hit',108.3,hit(58,1.3),-14); put('dawn bird',q+9.6,bird(3100,3),-29,.6,.7); put('dawn bird',q+10.6,bird(2700,2),-30,-.6,.7)
 # ---------- dua ----------
 q=S[11]; put('dua air',q-.3,swell(2.6,250,1800),-21,0,.5); put('ALLAH warm bell',q+.3,bell(294,4,1.1,((1,1),(2,.4),(3,.15))),-15,0,.8); put('line 2',q+.75,swish(.6,900,2600),-28); put('line 3',q+1.15,swish(.6,1100,3000),-28)
 put('AMEEN bloom',q+3.0,swell(3,500,4600),-19,0,.6); put('AMEEN bell',q+3.2,bell(440,4.4,1,((1,1),(2,.4),(3,.18),(4.1,.08))),-14,0,.9); put('AMEEN shimmer',q+3.4,glint(1.6),-27,0,.7)
 for i in range(3): put('last heartbeat',q+4.3+i*1.43,beat(),-18-i*4,0,.2)
 # ---------- duck, sum ----------
-vo=flt(vo,75); lvl=np.sqrt(np.convolve(vo**2,np.ones(2400)/2400,'same')); on=(lvl>.012).astype(float); k=int(.12*SR); on=np.convolve(on,np.ones(k)/k,'same')
-vo*=.8; voc=np.stack([vo,vo],1); mix=voc+fx*(1-.62*on)[:,None]+amb*(1-.45*on)[:,None]
+vo=flt(vo,75); w=int(.35*SR); lvl=np.sqrt(np.maximum(fftconvolve(vo**2,np.hanning(w)/np.hanning(w).sum(),'same'),0))
+on=np.zeros(N)
+for g in TL['groups']: on[int((g['w'][0]['s']-.1)*SR):int((g['w'][-1]['e']+.12)*SR)]=1
+k=int(.16*SR); on=np.convolve(on,np.ones(k)/k,'same')
+vo*=np.clip((.13/np.maximum(lvl,.02))**.6,.7,2.3)*np.minimum(1,.3+on)  # level the soft sentence endings
+DF,DA=.76,.55; vo*=.8; voc=np.stack([vo,vo],1); mix=voc+fx*(1-DF*on)[:,None]+amb*(1-DA*on)[:,None]
 t=np.arange(N)/SR; mix*=np.clip((TL['dur']-t)/1.2,0,1)[:,None]
 def wav(x,f): subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ac','2','-ar',str(SR),'-i','-','-c:a','pcm_s24le',str(R/'build'/f)],input=x.astype(np.float32).tobytes(),check=True)
-wav(mix*.5,'raw.wav'); wav((fx*(1-.62*on)[:,None]+amb*(1-.45*on)[:,None])*.5,'nofx_voice.wav'); wav(voc*.5,'voice.wav')
+wav(mix*.5,'raw.wav'); wav((fx*(1-DF*on)[:,None]+amb*(1-DA*on)[:,None])*.5,'nofx_voice.wav'); wav(voc*.5,'voice.wav')
 r=subprocess.run(['ffmpeg','-hide_banner','-i',str(R/'build/raw.wav'),'-af','loudnorm=print_format=json','-f','null','-'],capture_output=True,text=True).stderr; I=float(re.search(r'"input_i" : "(.*?)"',r)[1])
 subprocess.run(['ffmpeg','-y','-v','error','-i',str(R/'build/raw.wav'),'-af',f'volume={-13.8-I}dB,aresample=192000,alimiter=limit=0.82:attack=3:release=80:level=0,aresample={SR}','-c:a','pcm_s24le',str(R/'build/mix.wav')],check=True)
+# stems at the same gain: video without voice + this voice track from 0:00 = the full mix
+for a,b in (('nofx_voice','stem_fx'),('voice','stem_voice')): subprocess.run(['ffmpeg','-y','-v','error','-i',str(R/f'build/{a}.wav'),'-af',f'volume={-15.3-I}dB,aresample=192000,alimiter=limit=0.65:attack=3:release=80:level=0,aresample={SR}','-c:a','pcm_s24le',str(R/f'build/{b}.wav')],check=True)
 log.sort(); (R/'build/sfx_log.txt').write_text('\n'.join(f'{a:7.2f}  {b}' for a,b in log)); print(len(log),'cues,',len({b for a,b in log}),'distinct names; raw LUFS',I)
